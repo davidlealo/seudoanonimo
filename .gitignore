@@ -3,6 +3,7 @@
 *.xls
 *.csv
 !ejemplos/*.csv
+!curso/datos-ficticios/*.csv
 !tests/fixtures/*.csv
 PRIVADO_*
 salida/

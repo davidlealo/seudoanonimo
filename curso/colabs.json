@@ -1,0 +1,92 @@
+[
+ {
+  "slug": "m1-01",
+  "titulo": "Lo que una encuesta sabe de las personas",
+  "colab": "https://colab.research.google.com/github/davidlealo/seudoanonimo/blob/main/curso/colab/m1-01-lo-que-una-encuesta-sabe-de-las-personas.ipynb"
+ },
+ {
+  "slug": "m1-02",
+  "titulo": "Comuna más cargo: reconocer a alguien sin su nombre",
+  "colab": "https://colab.research.google.com/github/davidlealo/seudoanonimo/blob/main/curso/colab/m1-02-comuna-mas-cargo-reconocer-a-alguien-sin.ipynb"
+ },
+ {
+  "slug": "m1-03",
+  "titulo": "Seudonimizar no es anonimizar",
+  "colab": "https://colab.research.google.com/github/davidlealo/seudoanonimo/blob/main/curso/colab/m1-03-seudonimizar-no-es-anonimizar.ipynb"
+ },
+ {
+  "slug": "m1-04",
+  "titulo": "Lo que la Ley 21.719 le pide a quien hace encuestas",
+  "colab": "https://colab.research.google.com/github/davidlealo/seudoanonimo/blob/main/curso/colab/m1-04-lo-que-la-ley-21-719-le-pide-a-quien.ipynb"
+ },
+ {
+  "slug": "m1-05",
+  "titulo": "La invitación honesta: confidencial no es anónimo",
+  "colab": "https://colab.research.google.com/github/davidlealo/seudoanonimo/blob/main/curso/colab/m1-05-la-invitacion-honesta-confidencial-no-es.ipynb"
+ },
+ {
+  "slug": "m1-06",
+  "titulo": "Diseñar para pedir menos",
+  "colab": "https://colab.research.google.com/github/davidlealo/seudoanonimo/blob/main/curso/colab/m1-06-disenar-para-pedir-menos.ipynb"
+ },
+ {
+  "slug": "m2-01",
+  "titulo": "Seudoanónimo: qué hace y por qué corre en tu computador",
+  "colab": "https://colab.research.google.com/github/davidlealo/seudoanonimo/blob/main/curso/colab/m2-01-seudoanonimo-que-hace-y-por-que-corre-en.ipynb"
+ },
+ {
+  "slug": "m2-02",
+  "titulo": "Revisar el riesgo de un archivo",
+  "colab": "https://colab.research.google.com/github/davidlealo/seudoanonimo/blob/main/curso/colab/m2-02-revisar-el-riesgo-de-un-archivo.ipynb"
+ },
+ {
+  "slug": "m2-03",
+  "titulo": "Seudonimizar y guardar la llave",
+  "colab": "https://colab.research.google.com/github/davidlealo/seudoanonimo/blob/main/curso/colab/m2-03-seudonimizar-y-guardar-la-llave.ipynb"
+ },
+ {
+  "slug": "m2-04",
+  "titulo": "La segunda encuesta: las mismas personas, los mismos códigos",
+  "colab": "https://colab.research.google.com/github/davidlealo/seudoanonimo/blob/main/curso/colab/m2-04-la-segunda-encuesta-las-mismas-personas.ipynb"
+ },
+ {
+  "slug": "m2-05",
+  "titulo": "Anonimizar para publicar y limpiar el texto libre",
+  "colab": "https://colab.research.google.com/github/davidlealo/seudoanonimo/blob/main/curso/colab/m2-05-anonimizar-para-publicar-y-limpiar-el.ipynb"
+ },
+ {
+  "slug": "m2-06",
+  "titulo": "Pedirle ayuda a una IA sin exponer a nadie",
+  "colab": "https://colab.research.google.com/github/davidlealo/seudoanonimo/blob/main/curso/colab/m2-06-pedirle-ayuda-a-una-ia-sin-exponer-a.ipynb"
+ },
+ {
+  "slug": "m3-01",
+  "titulo": "Git y GitHub: la historia de un proyecto, a la vista",
+  "colab": "https://colab.research.google.com/github/davidlealo/seudoanonimo/blob/main/curso/colab/m3-01-git-y-github-la-historia-de-un-proyecto.ipynb"
+ },
+ {
+  "slug": "m3-02",
+  "titulo": "Leer un repositorio sin miedo",
+  "colab": "https://colab.research.google.com/github/davidlealo/seudoanonimo/blob/main/curso/colab/m3-02-leer-un-repositorio-sin-miedo.ipynb"
+ },
+ {
+  "slug": "m3-03",
+  "titulo": "Abrir un issue útil",
+  "colab": "https://colab.research.google.com/github/davidlealo/seudoanonimo/blob/main/curso/colab/m3-03-abrir-un-issue-util.ipynb"
+ },
+ {
+  "slug": "m3-04",
+  "titulo": "Fork, rama y commit: proponer un cambio sin romper nada",
+  "colab": "https://colab.research.google.com/github/davidlealo/seudoanonimo/blob/main/curso/colab/m3-04-fork-rama-y-commit-proponer-un-cambio.ipynb"
+ },
+ {
+  "slug": "m3-05",
+  "titulo": "El pull request: proponer, conversar, fusionar",
+  "colab": "https://colab.research.google.com/github/davidlealo/seudoanonimo/blob/main/curso/colab/m3-05-el-pull-request-proponer-conversar.ipynb"
+ },
+ {
+  "slug": "m3-06",
+  "titulo": "GitHub Pages y lo que viene",
+  "colab": "https://colab.research.google.com/github/davidlealo/seudoanonimo/blob/main/curso/colab/m3-06-github-pages-y-lo-que-viene.ipynb"
+ }
+]
