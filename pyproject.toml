@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seudoanonimo"
+version = "0.1.0"
+description = "Analiza encuestas sin exponer a las personas: seudonimización y anonimización en tu computador."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "ONG Innovacien"}]
+requires-python = ">=3.9"
+dependencies = ["openpyxl>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+seudoanonimo = "seudoanonimo.__main__:main"
+
+[tool.setuptools]
+packages = ["seudoanonimo"]

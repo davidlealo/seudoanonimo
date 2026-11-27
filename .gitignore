@@ -1,0 +1,17 @@
+# Nunca versionar datos de personas
+*.xlsx
+*.xls
+*.csv
+!ejemplos/*.csv
+!tests/fixtures/*.csv
+PRIVADO_*
+salida/
+datos/
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>seudoanónimo</title>
+<meta name="description" content="Analiza encuestas sin exponer a las personas. Todo ocurre en tu navegador: tus datos no salen de tu computador.">
+<style>
+  :root {
+    --bg: #f7f6f3; --panel: #ffffff; --ink: #24252a; --quiet: #63646b; --line: #dedcd6;
+    --accent: #dd611e; --accent-soft: #fbe9df; --ok: #2f7d4f; --warn: #b4540f; --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17181b; --panel: #1f2024; --ink: #ecebe7; --quiet: #a3a3a8; --line: #34353a; --accent-soft: #3a2418; --ok: #6cc28f; --warn: #f0a060; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
+  header h1 { margin: 0; font-size: 34px; letter-spacing: -0.5px; }
+  header h1 span { color: var(--accent); }
+  header p { margin: 6px 0 0; color: var(--quiet); max-width: 680px; }
+  .aviso { margin: 20px 0; padding: 12px 16px; border-left: 4px solid var(--ok); background: var(--panel); border-radius: 6px; font-size: 15px; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px; margin-top: 18px; }
+  section h2 { margin: 0 0 4px; font-size: 18px; }
+  section > p { margin: 0 0 14px; color: var(--quiet); font-size: 15px; }
+  .num { display: inline-block; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; text-align: center; font-weight: 600; font-size: 14px; line-height: 26px; margin-right: 8px; }
+  #zona { border: 2px dashed var(--line); border-radius: 10px; padding: 28px; text-align: center; cursor: pointer; }
+  #zona.encima { border-color: var(--accent); background: var(--accent-soft); }
+  #zona strong { color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--quiet); font-weight: 600; }
+  td.ejemplo { color: var(--quiet); max-width: 280px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  select, input[type=text] { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); }
+  .tag { font-size: 12px; padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
+  .tag.directo { background: #f6d3cf; color: #8a1f12; } .tag.cuasi { background: #fbe7c7; color: #7a4a05; } .tag.texto { background: #dfe8f5; color: #23436e; }
+  @media (prefers-color-scheme: dark) { .tag.directo { background: #4a221d; color: #f3b5ad; } .tag.cuasi { background: #43341a; color: #f0cf96; } .tag.texto { background: #1e2c40; color: #a9c4ea; } }
+  .modos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .modo { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; cursor: pointer; }
+  .modo input { margin-right: 6px; }
+  .modo p { margin: 4px 0 0; color: var(--quiet); font-size: 14px; }
+  .fila { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-top: 14px; font-size: 15px; }
+  button { font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 8px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button.sec { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  pre { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; white-space: pre-wrap; font: 13px/1.5 var(--mono); }
+  .descargas { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .oculto { display: none; }
+  .error { color: var(--warn); font-weight: 600; }
+  footer { margin-top: 32px; color: var(--quiet); font-size: 14px; }
+  footer a { color: var(--accent); }
+  .tabla-scroll { overflow-x: auto; }
+  @media (max-width: 640px) { .modos { grid-template-columns: 1fr; } td.ejemplo { display: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>seudo<span>anónimo</span></h1>
+    <p>Analiza encuestas sin exponer a las personas que respondieron. Cada persona pasa a ser un código, y la llave que une código y persona queda en un archivo aparte que no compartes.</p>
+  </header>
+
+  <div class="aviso"><strong>Tus datos no salen de tu computador.</strong> Todo se procesa en este navegador; no hay servidor. Puedes desconectar internet después de abrir la página y funciona igual.</div>
+
+  <section>
+    <h2><span class="num">1</span>Elige tu archivo</h2>
+    <p>Una planilla de Excel (.xlsx) o un CSV exportado de un formulario o de una plataforma.</p>
+    <div id="zona" tabindex="0"><strong>Arrastra el archivo aquí</strong> o haz clic para buscarlo<input id="archivo" type="file" accept=".csv,.xlsx,.xls" class="oculto"></div>
+    <p id="infoArchivo" class="oculto" style="margin-top:12px"></p>
+    <div id="elegirHoja" class="fila oculto"><label>Hoja: <select id="hoja"></select></label></div>
+  </section>
+
+  <section id="pasoColumnas" class="oculto">
+    <h2><span class="num">2</span>Revisa las columnas</h2>
+    <p>Marcamos lo que parece dato personal. Revísalo tú: elige qué columna identifica a cada persona, qué columnas se sacan y cuáles son de texto libre para limpiar nombres, correos, RUT y teléfonos.</p>
+    <div class="tabla-scroll"><table>
+      <thead><tr><th>Columna</th><th>Parece</th><th>Ejemplo</th><th>Qué hacer</th></tr></thead>
+      <tbody id="columnas"></tbody>
+    </table></div>
+  </section>
+
+  <section id="pasoModo" class="oculto">
+    <h2><span class="num">3</span>Elige cómo proteger</h2>
+    <div class="modos">
+      <label class="modo"><input type="radio" name="modo" value="seudonimizar" checked><strong>Seudonimizar</strong>
+        <p>La misma persona recibe siempre el mismo código. Guardas una llave para volver a la persona si hace falta. Sirve para cruzar encuestas en el tiempo.</p></label>
+      <label class="modo"><input type="radio" name="modo" value="anonimizar"><strong>Anonimizar</strong>
+        <p>Códigos al azar y sin llave: nadie puede volver a la persona. Sirve para publicar o compartir resultados.</p></label>
+    </div>
+    <div id="opcionesClave" class="fila">
+      <label>Prefijo del código: <input id="prefijo" type="text" value="P" size="4" maxlength="6"></label>
+      <label>Clave: <select id="tipoClave"><option value="nueva">Crear una clave nueva</option><option value="propia">Usar mi clave anterior</option></select></label>
+      <input id="clavePropia" type="text" class="oculto" placeholder="Pega aquí tu clave (64 caracteres)" size="40">
+    </div>
+    <div class="fila"><button id="procesar">Procesar</button><span id="estado" class="error"></span></div>
+  </section>
+
+  <section id="pasoResultado" class="oculto">
+    <h2><span class="num">4</span>Descarga el resultado</h2>
+    <p id="resumen"></p>
+    <div class="descargas" id="descargas"></div>
+    <h3 style="font-size:16px;margin:20px 0 6px">Revisión de riesgo</h3>
+    <pre id="informe"></pre>
+    <h3 style="font-size:16px;margin:20px 0 6px">Así quedan las primeras filas</h3>
+    <div class="tabla-scroll"><table id="vista"></table></div>
+  </section>
+
+  <footer>
+    <p><strong>Seudonimizar no es anonimizar.</strong> Mientras exista la llave, los datos siguen siendo personales (Ley 21.719, art. 2 letra l). Guarda la llave y la clave en un lugar con acceso restringido y no las envíes a nadie ni a ningún modelo de IA.</p>
+    <p>Hecho por <a href="https://www.innovacien.org">ONG Innovacien</a> · Código abierto en <a href="https://github.com/davidlealo/seudoanonimo">GitHub</a> · Licencia Apache-2.0 · Esta herramienta no es asesoría legal.</p>
+  </footer>
+</main>
+
+<script src="vendor/xlsx.full.min.js"></script>
+<script>
+"use strict";
+// ---------- Las mismas reglas que la versión de Python (seudoanonimo/seudonimo.py y riesgo.py) ----------
+const CORREO = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
+const RUT = /\b\d{1,2}\.?\d{3}\.?\d{3}\s*-\s*[\dkK]\b/g;
+const TELEFONO = /(?:\+?56\s?)?(?:9\s?)?\d{4}\s?\d{4}\b/g;
+const TELEFONO_RIESGO = /(?:\+?56\s?)?9\s?\d{4}\s?\d{4}\b/;
+const DIRECTOS = ["rut", "run", "dni", "pasaporte", "correo", "email", "e-mail", "mail", "telefono", "celular", "fono", "whatsapp", "nombre", "apellido", "direccion", "domicilio", "usuario"];
+const CUASI = ["edad", "fecha de nacimiento", "nacimiento", "comuna", "ciudad", "region", "cargo", "sucursal", "estacion", "local", "sede", "colegio", "curso", "genero", "sexo", "nacionalidad", "empresa", "area", "departamento"];
+const COMUNES = new Set(["de", "del", "la", "las", "los", "y", "san", "santa"]);
+
+const sinTildes = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "");
+const norm = t => sinTildes(String(t ?? "")).toLowerCase();
+
+function normalizarId(v) {
+  const s = String(v ?? "");
+  const t = s.replace(/[^0-9kK]/g, "").toUpperCase();
+  return t || s.trim().toLowerCase();
+}
+function tokensDeNombres(valores) {
+  const out = new Set();
+  for (const n of valores) for (const p of norm(n).split(/[\s,]+/)) if (p.length >= 4 && !COMUNES.has(p)) out.add(p);
+  return out;
+}
+function limpiarTexto(texto, nombres) {
+  if (texto === null || texto === undefined) return "";
+  let t = String(texto).replace(CORREO, "[correo]").replace(RUT, "[rut]").replace(TELEFONO, "[teléfono]");
+  if (nombres && nombres.size) t = t.replace(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]{4,}/g, m => nombres.has(norm(m)) ? "[nombre]" : m);
+  return t.trim();
+}
+function clasificar(filas, muestra = 200) {
+  const out = {};
+  if (!filas.length) return out;
+  for (const col of Object.keys(filas[0])) {
+    const h = norm(col);
+    const vals = filas.slice(0, muestra).map(f => String(f[col] ?? ""));
+    const conDato = vals.filter(v => new RegExp(CORREO.source).test(v) || new RegExp(RUT.source).test(v) || TELEFONO_RIESGO.test(v)).length;
+    const largo = vals.reduce((a, v) => a + v.length, 0) / Math.max(1, vals.length);
+    if (DIRECTOS.some(p => h.includes(p)) || (conDato > vals.length * 0.3 && largo <= 40)) out[col] = "directo";
+    else if (CUASI.some(p => h.includes(p))) out[col] = "cuasi";
+    else if (largo > 40) out[col] = "texto";
+    else out[col] = "";
+  }
+  return out;
+}
+function informe(filas, k = 5) {
+  const tipos = clasificar(filas);
+  const de = t => Object.keys(tipos).filter(c => tipos[c] === t);
+  const directos = de("directo"), cuasi = de("cuasi"), textos = de("texto");
+  const l = [`${filas.length} filas, ${Object.keys(tipos).length} columnas`, ""];
+  l.push("Datos personales directos (sacar o reemplazar por código): " + (directos.join(", ") || "ninguno"));
+  l.push("Cuasi identificadores (revisar si se publican juntos): " + (cuasi.join(", ") || "ninguno"));
+  l.push("Texto libre (limpiar antes de analizar): " + (textos.join(", ") || "ninguno"));
+  if (cuasi.length) {
+    const conteo = new Map();
+    for (const f of filas) { const c = cuasi.map(x => String(f[x] ?? "")).join(" · "); conteo.set(c, (conteo.get(c) || 0) + 1); }
+    const chicos = [...conteo.values()].filter(n => n < k).length;
+    if (chicos) l.push("", `${chicos} combinaciones de ${cuasi.join(", ")} tienen menos de ${k} personas. No publiques resultados de esos grupos por separado.`);
+  }
+  return l.join("\n");
+}
+async function crearSeudonimizador(claveHex, prefijo) {
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(claveHex), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return async id => {
+    const firma = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(normalizarId(id))));
+    const hex = [...firma].map(b => b.toString(16).padStart(2, "0")).join("");
+    return `${prefijo}-${hex.slice(0, 8).toUpperCase()}`;
+  };
+}
+const aleatorioHex = n => [...crypto.getRandomValues(new Uint8Array(n))].map(b => b.toString(16).padStart(2, "0")).join("");
+function aCSV(filas) {
+  const cols = Object.keys(filas[0]);
+  const esc = v => { const s = String(v ?? ""); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  return [cols.map(esc).join(","), ...filas.map(f => cols.map(c => esc(f[c])).join(","))].join("\r\n") + "\r\n";
+}
+
+// ---------- Interfaz ----------
+const $ = id => document.getElementById(id);
+let libro = null, filas = [], tipos = {};
+
+function leerHoja(nombre) {
+  const ws = libro.Sheets[nombre];
+  filas = XLSX.utils.sheet_to_json(ws, { raw: false, defval: "" }).filter(f => Object.values(f).some(v => String(v).trim() !== ""));
+  tipos = clasificar(filas);
+  $("infoArchivo").textContent = `${filas.length} filas · ${filas.length ? Object.keys(filas[0]).length : 0} columnas`;
+  $("infoArchivo").classList.remove("oculto");
+  pintarColumnas();
+}
+function pintarColumnas() {
+  const tb = $("columnas"); tb.innerHTML = "";
+  if (!filas.length) return;
+  // Columna sugerida como identificador: primero RUT o documento, después correo o usuario
+  const cols = Object.keys(filas[0]);
+  const idSugerido = [/\b(rut|run|dni|pasaporte)\b/, /(correo|e-?mail|mail|usuario)/]
+    .map(re => cols.find(c => tipos[c] === "directo" && re.test(norm(c)))).find(Boolean);
+  for (const col of cols) {
+    const t = tipos[col];
+    let accion = col === idSugerido ? "id" : t === "directo" ? "quitar" : t === "texto" ? "limpiar" : "mantener";
+    const ejemplo = filas.map(f => f[col]).find(v => String(v).trim() !== "") ?? "";
+    const tr = document.createElement("tr");
+    const etiqueta = t ? `<span class="tag ${t}">${{ directo: "dato personal", cuasi: "cuasi identificador", texto: "texto libre" }[t]}</span>` : "";
+    tr.innerHTML = `<td></td><td>${etiqueta}</td><td class="ejemplo"></td><td><select>
+      <option value="mantener">Mantener</option><option value="id">Identifica a la persona</option>
+      <option value="quitar">Quitar</option><option value="limpiar">Limpiar texto</option></select></td>`;
+    tr.children[0].textContent = col;
+    tr.children[2].textContent = t === "directo" ? "(oculto)" : String(ejemplo).slice(0, 80);
+    const sel = tr.querySelector("select"); sel.value = accion; sel.dataset.col = col;
+    tb.appendChild(tr);
+  }
+  $("pasoColumnas").classList.remove("oculto");
+  $("pasoModo").classList.remove("oculto");
+  $("pasoResultado").classList.add("oculto");
+}
+async function abrir(file) {
+  try {
+    // Un CSV se lee como texto y sin interpretar valores, para que fechas y números queden tal cual
+    if (/\.csv$/i.test(file.name)) libro = XLSX.read(await file.text(), { type: "string", raw: true });
+    else libro = XLSX.read(await file.arrayBuffer(), { type: "array" });
+    const hojas = libro.SheetNames;
+    $("hoja").innerHTML = hojas.map(h => `<option>${h.replace(/</g, "&lt;")}</option>`).join("");
+    $("elegirHoja").classList.toggle("oculto", hojas.length < 2);
+    leerHoja(hojas[0]);
+  } catch (e) {
+    $("infoArchivo").textContent = "No pude leer el archivo. Prueba guardarlo como .xlsx o .csv.";
+    $("infoArchivo").classList.remove("oculto");
+  }
+}
+function descargar(nombre, contenido, tipo) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([contenido], { type: tipo }));
+  a.download = nombre; a.textContent = "Descargar " + nombre;
+  a.className = nombre.startsWith("PRIVADO") ? "sec" : "";
+  const b = document.createElement("button"); b.className = nombre.startsWith("PRIVADO") ? "sec" : "";
+  b.textContent = "Descargar " + nombre; b.onclick = () => a.click();
+  $("descargas").appendChild(b);
+}
+async function procesar() {
+  $("estado").textContent = "";
+  const acciones = {};
+  document.querySelectorAll("#columnas select").forEach(s => acciones[s.dataset.col] = s.value);
+  const ids = Object.keys(acciones).filter(c => acciones[c] === "id");
+  if (ids.length !== 1) { $("estado").textContent = "Elige exactamente una columna que identifique a la persona."; return; }
+  const idCol = ids[0];
+  const quitar = Object.keys(acciones).filter(c => acciones[c] === "quitar");
+  const textos = Object.keys(acciones).filter(c => acciones[c] === "limpiar");
+  const modo = document.querySelector("input[name=modo]:checked").value;
+  const prefijo = ($("prefijo").value || "P").trim();
+  let clave = null, codigo;
+  if (modo === "seudonimizar") {
+    if ($("tipoClave").value === "propia") {
+      clave = $("clavePropia").value.trim();
+      if (clave.length < 32) { $("estado").textContent = "La clave debe tener al menos 32 caracteres."; return; }
+    } else clave = aleatorioHex(32);
+    codigo = await crearSeudonimizador(clave, prefijo);
+  } else {
+    const usados = new Set();
+    codigo = async () => { let c; do { c = `${prefijo}-${aleatorioHex(4).toUpperCase()}`; } while (usados.has(c)); usados.add(c); return c; };
+  }
+  const nombres = tokensDeNombres(filas.flatMap(f => quitar.map(c => f[c])));
+  const anonimo = [], llave = [];
+  for (const f of filas) {
+    const cod = await codigo(f[idCol]);
+    if (modo === "seudonimizar") { const l = { "código": cod, [idCol]: f[idCol] }; quitar.forEach(c => l[c] = f[c]); llave.push(l); }
+    const fila = { "código": cod };
+    for (const [k, v] of Object.entries(f)) { if (k === idCol || quitar.includes(k)) continue; fila[k] = textos.includes(k) ? limpiarTexto(v, nombres) : v; }
+    anonimo.push(fila);
+  }
+  $("descargas").innerHTML = "";
+  descargar("anonimo.csv", "﻿" + aCSV(anonimo), "text/csv;charset=utf-8");
+  if (modo === "seudonimizar") {
+    descargar("PRIVADO_llave.csv", "﻿" + aCSV(llave), "text/csv;charset=utf-8");
+    if ($("tipoClave").value === "nueva") descargar("PRIVADO_clave.txt", clave + "\n", "text/plain");
+    $("resumen").textContent = `${anonimo.length} filas. Analiza o comparte anonimo.csv. Los archivos PRIVADO no se comparten: guárdalos juntos en un lugar seguro. Con la misma clave, la próxima encuesta dará los mismos códigos a las mismas personas.`;
+  } else {
+    $("resumen").textContent = `${anonimo.length} filas con códigos al azar y sin llave: nadie puede volver a la persona.`;
+  }
+  $("informe").textContent = informe(anonimo);
+  const cols = Object.keys(anonimo[0]);
+  const vista = $("vista"); vista.innerHTML = "";
+  const thead = vista.createTHead().insertRow(); cols.forEach(c => { const th = document.createElement("th"); th.textContent = c; thead.appendChild(th); });
+  const tb = vista.createTBody();
+  anonimo.slice(0, 5).forEach(f => { const r = tb.insertRow(); cols.forEach(c => { const td = r.insertCell(); td.textContent = String(f[c] ?? "").slice(0, 60); }); });
+  $("pasoResultado").classList.remove("oculto");
+  $("pasoResultado").scrollIntoView({ behavior: "smooth" });
+}
+
+const zona = $("zona");
+zona.onclick = () => $("archivo").click();
+zona.onkeydown = e => { if (e.key === "Enter" || e.key === " ") $("archivo").click(); };
+zona.ondragover = e => { e.preventDefault(); zona.classList.add("encima"); };
+zona.ondragleave = () => zona.classList.remove("encima");
+zona.ondrop = e => { e.preventDefault(); zona.classList.remove("encima"); if (e.dataTransfer.files[0]) abrir(e.dataTransfer.files[0]); };
+$("archivo").onchange = e => { if (e.target.files[0]) abrir(e.target.files[0]); };
+$("hoja").onchange = e => leerHoja(e.target.value);
+$("tipoClave").onchange = e => $("clavePropia").classList.toggle("oculto", e.target.value !== "propia");
+document.querySelectorAll("input[name=modo]").forEach(r => r.onchange = () => $("opcionesClave").querySelectorAll("label:nth-child(2), #clavePropia").forEach(el => el.style.display = r.value === "anonimizar" && r.checked ? "none" : ""));
+$("procesar").onclick = procesar;
+
+// Para las pruebas automáticas (tests/test_paridad.py): mismas funciones que la versión de Python
+window.seudoanonimo = { normalizarId, limpiarTexto, tokensDeNombres, crearSeudonimizador, clasificar };
+</script>
+</body>
+</html>
